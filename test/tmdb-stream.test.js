@@ -58,6 +58,7 @@ test('IMDb episodes still use their media ID and exact season and episode', asyn
     const result = await addon.get('stream', 'series', 'tt1234567:2:3', {}, { DebridProvider: 'TorBox', DebridApiKey: 'test-key' })
     assert.equal(result.streams.length, 1)
     assert.equal(result.streams[0].url, 'https://addon.test/resolve/TorBox/test-key/20/3')
+    assert.equal(result.streams[0].name, '[TB+] Твой файл · Full HD')
 })
 
 test('TMDB movie titles retain year filtering and ignore empty torrents', async t => {
